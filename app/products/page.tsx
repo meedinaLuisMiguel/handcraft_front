@@ -1,37 +1,22 @@
 import { ProductGrid } from "@/components/products/product-grid"
 import { ProductFilters } from "@/components/products/product-filters"
 import { SearchBar } from "@/components/products/search-bar"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { Header } from "@/components/layout/header"
 
 export default function ProductsPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b border-border bg-card">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="text-2xl font-bold text-primary font-[family-name:var(--font-space-grotesk)]">
-            Handcraft
-          </Link>
-          <nav className="flex items-center space-x-4">
-            <Link href="/login">
-              <Button variant="outline">Sign In</Button>
-            </Link>
-            <Link href="/register">
-              <Button>Get Started</Button>
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <Header />
 
       <div className="container mx-auto px-4 py-8">
         {/* Page Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold mb-4 font-[family-name:var(--font-space-grotesk)]">
-            Discover Handcrafted Treasures
+            Descubre Tesoros Artesanales
           </h1>
           <p className="text-lg text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-            Explore unique pieces created by talented artisans from around the world
+            Explora piezas únicas creadas por artesanos talentosos de todo el mundo
           </p>
         </div>
 

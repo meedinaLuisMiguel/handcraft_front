@@ -2,66 +2,32 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { FeaturedProductsCarousel } from "@/components/home/featured-products-carousel"
+import { Header } from "@/components/layout/header"
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border bg-card">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <h1 className="text-2xl font-bold text-primary font-[family-name:var(--font-space-grotesk)]">Handcraft</h1>
-          </div>
-          <nav className="flex items-center space-x-4">
-            <Link
-              href="/products"
-              className="text-muted-foreground hover:text-foreground font-[family-name:var(--font-dm-sans)] transition-colors"
-            >
-              Products
-            </Link>
-            <Link
-              href="/stories"
-              className="text-muted-foreground hover:text-foreground font-[family-name:var(--font-dm-sans)] transition-colors"
-            >
-              Stories
-            </Link>
-            <Link
-              href="/contact"
-              className="text-muted-foreground hover:text-foreground font-[family-name:var(--font-dm-sans)] transition-colors"
-            >
-              Contact
-            </Link>
-            <Link href="/login">
-              <Button variant="outline" className="btn-hover bg-transparent">
-                Sign In
-              </Button>
-            </Link>
-            <Link href="/register">
-              <Button className="btn-hover">Get Started</Button>
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <Header />
 
       {/* Hero Section */}
       <section className="py-20 px-4">
         <div className="container mx-auto text-center max-w-4xl">
           <h2 className="text-5xl font-bold mb-6 text-foreground font-[family-name:var(--font-space-grotesk)] text-balance">
-            Discover Unique Handcrafted Treasures
+            Descubre Tesoros Únicos Hechos a Mano
           </h2>
           <p className="text-xl text-muted-foreground mb-8 font-[family-name:var(--font-dm-sans)] text-pretty">
-            Connect with talented artisans and explore authentic handmade ceramics, miyuki beadwork, and more. Every
-            piece tells a story.
+            Conecta con artesanos talentosos y explora auténticas cerámicas hechas a mano, trabajos en miyuki y más.
+            Cada pieza cuenta una historia.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/register?type=customer">
               <Button size="lg" className="w-full sm:w-auto btn-hover">
-                Start Shopping
+                Comenzar a Comprar
               </Button>
             </Link>
             <Link href="/register?type=seller">
               <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent btn-hover">
-                Become a Seller
+                Ser Vendedor
               </Button>
             </Link>
           </div>
@@ -72,32 +38,31 @@ export default function HomePage() {
         <div className="container mx-auto">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-bold mb-4 font-[family-name:var(--font-space-grotesk)]">
-              Featured Handcrafts
+              Artesanías Destacadas
             </h3>
             <p className="text-lg text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-              Discover exceptional pieces from our talented artisan community
+              Descubre piezas excepcionales de nuestra talentosa comunidad de artesanos
             </p>
           </div>
           <FeaturedProductsCarousel />
           <div className="text-center mt-8">
             <Link href="/products">
               <Button size="lg" className="btn-hover">
-                Explore All Products
+                Explorar Todos los Productos
               </Button>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Stories Section */}
       <section className="py-16 px-4 bg-muted">
         <div className="container mx-auto">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-bold mb-4 font-[family-name:var(--font-space-grotesk)]">
-              Stories Behind the Craft
+              Historias Detrás del Arte
             </h3>
             <p className="text-lg text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-              Discover the rich histories and personal journeys of our artisans
+              Descubre las ricas historias y viajes personales de nuestros artesanos
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 mb-8">
@@ -105,23 +70,23 @@ export default function HomePage() {
               <div className="aspect-[4/3] relative">
                 <img
                   src="/beautiful-ceramic-bowl-with-earth-tones.jpg"
-                  alt="Maria's ceramic story"
+                  alt="Historia cerámica de María"
                   className="w-full h-full object-cover"
                 />
               </div>
               <CardContent className="p-6">
                 <h4 className="font-bold mb-2 font-[family-name:var(--font-space-grotesk)]">
-                  Three Generations of Ceramic Mastery
+                  Tres Generaciones de Maestría Cerámica
                 </h4>
                 <p className="text-muted-foreground mb-4 font-[family-name:var(--font-dm-sans)]">
-                  Maria Rodriguez shares how her grandmother's techniques from Oaxaca continue to inspire her
-                  contemporary ceramic work.
+                  María Rodríguez comparte cómo las técnicas de su abuela de Oaxaca continúan inspirando su trabajo
+                  cerámico contemporáneo.
                 </p>
                 <Link
                   href="/stories/maria-ceramic-legacy"
                   className="text-primary hover:underline font-[family-name:var(--font-dm-sans)] transition-colors"
                 >
-                  Read her story →
+                  Lee su historia →
                 </Link>
               </CardContent>
             </Card>
@@ -129,22 +94,23 @@ export default function HomePage() {
               <div className="aspect-[4/3] relative">
                 <img
                   src="/colorful-miyuki-seed-bead-bracelet.jpg"
-                  alt="Miyuki tradition story"
+                  alt="Historia tradición miyuki"
                   className="w-full h-full object-cover"
                 />
               </div>
               <CardContent className="p-6">
                 <h4 className="font-bold mb-2 font-[family-name:var(--font-space-grotesk)]">
-                  The Ancient Art of Miyuki Beadwork
+                  El Arte Ancestral del Trabajo en Miyuki
                 </h4>
                 <p className="text-muted-foreground mb-4 font-[family-name:var(--font-dm-sans)]">
-                  Exploring the centuries-old Japanese tradition of seed bead weaving and its modern interpretations.
+                  Explorando la tradición japonesa centenaria del tejido con cuentas semilla y sus interpretaciones
+                  modernas.
                 </p>
                 <Link
                   href="/stories/miyuki-beading-tradition"
                   className="text-primary hover:underline font-[family-name:var(--font-dm-sans)] transition-colors"
                 >
-                  Discover the tradition →
+                  Descubre la tradición →
                 </Link>
               </CardContent>
             </Card>
@@ -152,47 +118,47 @@ export default function HomePage() {
           <div className="text-center">
             <Link href="/stories">
               <Button size="lg" variant="outline" className="bg-background btn-hover">
-                Read All Stories
+                Leer Todas las Historias
               </Button>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
       <section className="py-16 px-4">
         <div className="container mx-auto">
           <h3 className="text-3xl font-bold text-center mb-12 font-[family-name:var(--font-space-grotesk)]">
-            Why Choose Handcraft?
+            ¿Por Qué Elegir Handcraft?
           </h3>
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="card-hover">
               <CardHeader>
-                <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Authentic Stories</CardTitle>
+                <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Historias Auténticas</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription className="font-[family-name:var(--font-dm-sans)]">
-                  Every product comes with the artisan's story, connecting you to the hands that crafted it.
+                  Cada producto viene con la historia del artesano, conectándote con las manos que lo crearon.
                 </CardDescription>
               </CardContent>
             </Card>
             <Card className="card-hover">
               <CardHeader>
-                <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Direct Connection</CardTitle>
+                <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Conexión Directa</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription className="font-[family-name:var(--font-dm-sans)]">
-                  Communicate directly with artisans to learn about their craft and request custom pieces.
+                  Comunícate directamente con los artesanos para aprender sobre su arte y solicitar piezas
+                  personalizadas.
                 </CardDescription>
               </CardContent>
             </Card>
             <Card className="card-hover">
               <CardHeader>
-                <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Quality Craftsmanship</CardTitle>
+                <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Artesanía de Calidad</CardTitle>
               </CardHeader>
               <CardContent>
                 <CardDescription className="font-[family-name:var(--font-dm-sans)]">
-                  Discover unique, high-quality handmade items you won't find anywhere else.
+                  Descubre artículos únicos y de alta calidad hechos a mano que no encontrarás en ningún otro lugar.
                 </CardDescription>
               </CardContent>
             </Card>
