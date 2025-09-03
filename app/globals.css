@@ -4,80 +4,103 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Updated color tokens to match handcraft marketplace design brief */
-  --background: #ffffff;
-  --foreground: #374151;
-  --card: #fef2f2;
-  --card-foreground: #374151;
-  --popover: #ffffff;
-  --popover-foreground: #374151;
-  --primary: #dc2626;
-  --primary-foreground: #ffffff;
-  --secondary: #f59e0b;
-  --secondary-foreground: #ffffff;
-  --muted: #fef2f2;
-  --muted-foreground: #374151;
-  --accent: #f59e0b;
-  --accent-foreground: #374151;
-  --destructive: #dc2626;
-  --destructive-foreground: #ffffff;
-  --border: #e5e7eb;
-  --input: #ffffff;
-  --ring: rgba(220, 38, 38, 0.5);
-  --chart-1: #dc2626;
-  --chart-2: #f59e0b;
-  --chart-3: #fef2f2;
-  --chart-4: #374151;
-  --chart-5: #a16207;
+  /* Updated to earth tones and pastel colors inspired by farms and handcrafts */
+  --background: #fefcf8;
+  --foreground: #3c2e26;
+  --card: #f9f6f1;
+  --card-foreground: #3c2e26;
+  --popover: #fefcf8;
+  --popover-foreground: #3c2e26;
+  --primary: #8b5a3c;
+  --primary-foreground: #fefcf8;
+  --secondary: #a67c52;
+  --secondary-foreground: #fefcf8;
+  --muted: #f4f1eb;
+  --muted-foreground: #6b5b4f;
+  --accent: #d4a574;
+  --accent-foreground: #3c2e26;
+  --destructive: #c2410c;
+  --destructive-foreground: #fefcf8;
+  --border: #e8e2d8;
+  --input: #fefcf8;
+  --ring: rgba(139, 90, 60, 0.3);
+  --chart-1: #8b5a3c;
+  --chart-2: #a67c52;
+  --chart-3: #d4a574;
+  --chart-4: #6b5b4f;
+  --chart-5: #9ca986;
   --radius: 0.5rem;
-  --sidebar: #fef2f2;
-  --sidebar-foreground: #374151;
-  --sidebar-primary: #dc2626;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f59e0b;
-  --sidebar-accent-foreground: #374151;
-  --sidebar-border: #e5e7eb;
-  --sidebar-ring: rgba(220, 38, 38, 0.5);
+  --sidebar: #f9f6f1;
+  --sidebar-foreground: #3c2e26;
+  --sidebar-primary: #8b5a3c;
+  --sidebar-primary-foreground: #fefcf8;
+  --sidebar-accent: #a67c52;
+  --sidebar-accent-foreground: #fefcf8;
+  --sidebar-border: #e8e2d8;
+  --sidebar-ring: rgba(139, 90, 60, 0.3);
+
+  /* Added earth tone color variables for components */
+  --sage: #9ca986;
+  --sage-50: #f6f8f4;
+  --sage-100: #e8f0e0;
+  --sage-200: #d1e1c1;
+  --sage-300: #b4cc97;
+  --sage-400: #9ca986;
+  --sage-500: #7a9461;
+  --sage-600: #5f7549;
+  --cream: #fefcf8;
+  --cream-50: #fefcf8;
+  --cream-100: #fdf9f0;
+  --earth: #8b5a3c;
+  --earth-500: #6b5b4f;
+  --earth-600: #5a4a3e;
+  --earth-800: #3c2e26;
+  --terracotta: #c2410c;
+  --terracotta-50: #fef7ed;
+  --terracotta-100: #fdedd3;
 }
 
 .dark {
-  --background: #1f2937;
-  --foreground: #f9fafb;
-  --card: #374151;
-  --card-foreground: #f9fafb;
-  --popover: #1f2937;
-  --popover-foreground: #f9fafb;
-  --primary: #ef4444;
-  --primary-foreground: #ffffff;
-  --secondary: #fbbf24;
-  --secondary-foreground: #1f2937;
-  --muted: #374151;
-  --muted-foreground: #d1d5db;
-  --accent: #fbbf24;
-  --accent-foreground: #1f2937;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: #4b5563;
-  --input: #374151;
-  --ring: rgba(239, 68, 68, 0.5);
-  --chart-1: #ef4444;
-  --chart-2: #fbbf24;
-  --chart-3: #374151;
-  --chart-4: #f9fafb;
-  --chart-5: #d97706;
-  --sidebar: #374151;
-  --sidebar-foreground: #f9fafb;
-  --sidebar-primary: #ef4444;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #fbbf24;
-  --sidebar-accent-foreground: #1f2937;
-  --sidebar-border: #4b5563;
-  --sidebar-ring: rgba(239, 68, 68, 0.5);
+  /* Updated dark mode colors to maintain earth tone aesthetic */
+  --background: #2c1810;
+  --foreground: #f4f1eb;
+  --card: #3c2e26;
+  --card-foreground: #f4f1eb;
+  --popover: #2c1810;
+  --popover-foreground: #f4f1eb;
+  --primary: #d4a574;
+  --primary-foreground: #2c1810;
+  --secondary: #a67c52;
+  --secondary-foreground: #f4f1eb;
+  --muted: #3c2e26;
+  --muted-foreground: #9ca986;
+  --accent: #d4a574;
+  --accent-foreground: #2c1810;
+  --destructive: #ea580c;
+  --destructive-foreground: #f4f1eb;
+  --border: #5a4a3e;
+  --input: #3c2e26;
+  --ring: rgba(212, 165, 116, 0.3);
+  --chart-1: #d4a574;
+  --chart-2: #a67c52;
+  --chart-3: #9ca986;
+  --chart-4: #f4f1eb;
+  --chart-5: #6b5b4f;
+  --sidebar: #3c2e26;
+  --sidebar-foreground: #f4f1eb;
+  --sidebar-primary: #d4a574;
+  --sidebar-primary-foreground: #2c1810;
+  --sidebar-accent: #a67c52;
+  --sidebar-accent-foreground: #f4f1eb;
+  --sidebar-border: #5a4a3e;
+  --sidebar-ring: rgba(212, 165, 116, 0.3);
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-space-grotesk: var(--font-space-grotesk);
+  --font-dm-sans: var(--font-dm-sans);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -114,6 +137,18 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Added earth tone color utilities */
+  --color-sage-50: var(--sage-50);
+  --color-sage-100: var(--sage-100);
+  --color-sage-200: var(--sage-200);
+  --color-sage-400: var(--sage-400);
+  --color-sage-600: var(--sage-600);
+  --color-cream-50: var(--cream-50);
+  --color-earth-500: var(--earth-500);
+  --color-earth-600: var(--earth-600);
+  --color-earth-800: var(--earth-800);
+  --color-terracotta-50: var(--terracotta-50);
 }
 
 @layer base {
@@ -122,5 +157,14 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Added hover effects for buttons and interactive elements */
+  .btn-hover {
+    @apply transition-all duration-200 hover:scale-105 hover:shadow-md;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
   }
 }

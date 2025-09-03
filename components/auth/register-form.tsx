@@ -5,11 +5,11 @@ import type React from "react"
 import { useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { FloatingLabelInput } from "@/components/ui/floating-label-input"
 
 export function RegisterForm() {
   const searchParams = useSearchParams()
@@ -66,90 +66,66 @@ export function RegisterForm() {
         <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Create Account</CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-6">
           {error && (
             <Alert variant="destructive">
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}
 
-          <div className="space-y-2">
-            <Label className="font-[family-name:var(--font-dm-sans)]">I want to:</Label>
+          <div className="space-y-3">
+            <Label className="font-[family-name:var(--font-dm-sans)] text-sage-700 font-medium">I want to:</Label>
             <RadioGroup
               value={formData.userType}
               onValueChange={(value) => updateFormData("userType", value)}
-              className="flex flex-col space-y-2"
+              className="flex flex-col space-y-3"
             >
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="customer" id="customer" />
-                <Label htmlFor="customer" className="font-[family-name:var(--font-dm-sans)]">
+              <div className="flex items-center space-x-3">
+                <RadioGroupItem value="customer" id="customer" className="border-sage-300 text-sage-600" />
+                <Label htmlFor="customer" className="font-[family-name:var(--font-dm-sans)] text-earth-700">
                   Shop for handcrafted items
                 </Label>
               </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="seller" id="seller" />
-                <Label htmlFor="seller" className="font-[family-name:var(--font-dm-sans)]">
+              <div className="flex items-center space-x-3">
+                <RadioGroupItem value="seller" id="seller" className="border-sage-300 text-sage-600" />
+                <Label htmlFor="seller" className="font-[family-name:var(--font-dm-sans)] text-earth-700">
                   Sell my handcrafted items
                 </Label>
               </div>
             </RadioGroup>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="name" className="font-[family-name:var(--font-dm-sans)]">
-              Full Name
-            </Label>
-            <Input
-              id="name"
-              type="text"
-              value={formData.name}
-              onChange={(e) => updateFormData("name", e.target.value)}
-              required
-              className="font-[family-name:var(--font-dm-sans)]"
-            />
-          </div>
+          <FloatingLabelInput
+            label="Full Name"
+            type="text"
+            value={formData.name}
+            onChange={(e) => updateFormData("name", e.target.value)}
+            required
+          />
 
-          <div className="space-y-2">
-            <Label htmlFor="email" className="font-[family-name:var(--font-dm-sans)]">
-              Email
-            </Label>
-            <Input
-              id="email"
-              type="email"
-              value={formData.email}
-              onChange={(e) => updateFormData("email", e.target.value)}
-              required
-              className="font-[family-name:var(--font-dm-sans)]"
-            />
-          </div>
+          <FloatingLabelInput
+            label="Email Address"
+            type="email"
+            value={formData.email}
+            onChange={(e) => updateFormData("email", e.target.value)}
+            required
+          />
 
-          <div className="space-y-2">
-            <Label htmlFor="password" className="font-[family-name:var(--font-dm-sans)]">
-              Password
-            </Label>
-            <Input
-              id="password"
-              type="password"
-              value={formData.password}
-              onChange={(e) => updateFormData("password", e.target.value)}
-              required
-              className="font-[family-name:var(--font-dm-sans)]"
-            />
-          </div>
+          <FloatingLabelInput
+            label="Password"
+            type="password"
+            value={formData.password}
+            onChange={(e) => updateFormData("password", e.target.value)}
+            required
+          />
 
-          <div className="space-y-2">
-            <Label htmlFor="confirmPassword" className="font-[family-name:var(--font-dm-sans)]">
-              Confirm Password
-            </Label>
-            <Input
-              id="confirmPassword"
-              type="password"
-              value={formData.confirmPassword}
-              onChange={(e) => updateFormData("confirmPassword", e.target.value)}
-              required
-              className="font-[family-name:var(--font-dm-sans)]"
-            />
-          </div>
+          <FloatingLabelInput
+            label="Confirm Password"
+            type="password"
+            value={formData.confirmPassword}
+            onChange={(e) => updateFormData("confirmPassword", e.target.value)}
+            required
+          />
 
           <Button type="submit" className="w-full" disabled={isLoading}>
             {isLoading

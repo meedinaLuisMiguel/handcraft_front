@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { FeaturedProductsCarousel } from "@/components/home/featured-products-carousel"
 
 export default function HomePage() {
   return (
@@ -14,27 +15,29 @@ export default function HomePage() {
           <nav className="flex items-center space-x-4">
             <Link
               href="/products"
-              className="text-muted-foreground hover:text-foreground font-[family-name:var(--font-dm-sans)]"
+              className="text-muted-foreground hover:text-foreground font-[family-name:var(--font-dm-sans)] transition-colors"
             >
               Products
             </Link>
             <Link
               href="/stories"
-              className="text-muted-foreground hover:text-foreground font-[family-name:var(--font-dm-sans)]"
+              className="text-muted-foreground hover:text-foreground font-[family-name:var(--font-dm-sans)] transition-colors"
             >
               Stories
             </Link>
             <Link
               href="/contact"
-              className="text-muted-foreground hover:text-foreground font-[family-name:var(--font-dm-sans)]"
+              className="text-muted-foreground hover:text-foreground font-[family-name:var(--font-dm-sans)] transition-colors"
             >
               Contact
             </Link>
             <Link href="/login">
-              <Button variant="outline">Sign In</Button>
+              <Button variant="outline" className="btn-hover bg-transparent">
+                Sign In
+              </Button>
             </Link>
             <Link href="/register">
-              <Button>Get Started</Button>
+              <Button className="btn-hover">Get Started</Button>
             </Link>
           </nav>
         </div>
@@ -43,21 +46,21 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="py-20 px-4">
         <div className="container mx-auto text-center max-w-4xl">
-          <h2 className="text-5xl font-bold mb-6 text-foreground font-[family-name:var(--font-space-grotesk)]">
+          <h2 className="text-5xl font-bold mb-6 text-foreground font-[family-name:var(--font-space-grotesk)] text-balance">
             Discover Unique Handcrafted Treasures
           </h2>
-          <p className="text-xl text-muted-foreground mb-8 font-[family-name:var(--font-dm-sans)]">
+          <p className="text-xl text-muted-foreground mb-8 font-[family-name:var(--font-dm-sans)] text-pretty">
             Connect with talented artisans and explore authentic handmade ceramics, miyuki beadwork, and more. Every
             piece tells a story.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/register?type=customer">
-              <Button size="lg" className="w-full sm:w-auto">
+              <Button size="lg" className="w-full sm:w-auto btn-hover">
                 Start Shopping
               </Button>
             </Link>
             <Link href="/register?type=seller">
-              <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent btn-hover">
                 Become a Seller
               </Button>
             </Link>
@@ -65,7 +68,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Products Section */}
       <section className="py-16 px-4">
         <div className="container mx-auto">
           <div className="text-center mb-12">
@@ -76,50 +78,12 @@ export default function HomePage() {
               Discover exceptional pieces from our talented artisan community
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8 mb-8">
-            <div className="text-center">
-              <div className="aspect-square relative overflow-hidden rounded-lg mb-4 bg-muted">
-                <img
-                  src="/beautiful-ceramic-bowl-with-earth-tones.jpg"
-                  alt="Featured ceramic work"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <h4 className="font-semibold mb-2 font-[family-name:var(--font-space-grotesk)]">Ceramics</h4>
-              <p className="text-sm text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-                Handcrafted pottery and ceramic art
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="aspect-square relative overflow-hidden rounded-lg mb-4 bg-muted">
-                <img
-                  src="/colorful-miyuki-seed-bead-bracelet.jpg"
-                  alt="Featured miyuki work"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <h4 className="font-semibold mb-2 font-[family-name:var(--font-space-grotesk)]">Miyuki Beadwork</h4>
-              <p className="text-sm text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-                Intricate Japanese seed bead creations
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="aspect-square relative overflow-hidden rounded-lg mb-4 bg-muted">
-                <img
-                  src="/handmade-sterling-silver-ring-with-gemstone.jpg"
-                  alt="Featured jewelry"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <h4 className="font-semibold mb-2 font-[family-name:var(--font-space-grotesk)]">Jewelry</h4>
-              <p className="text-sm text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-                Unique handcrafted jewelry pieces
-              </p>
-            </div>
-          </div>
-          <div className="text-center">
+          <FeaturedProductsCarousel />
+          <div className="text-center mt-8">
             <Link href="/products">
-              <Button size="lg">Explore All Products</Button>
+              <Button size="lg" className="btn-hover">
+                Explore All Products
+              </Button>
             </Link>
           </div>
         </div>
@@ -137,7 +101,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 mb-8">
-            <Card className="overflow-hidden">
+            <Card className="overflow-hidden card-hover">
               <div className="aspect-[4/3] relative">
                 <img
                   src="/beautiful-ceramic-bowl-with-earth-tones.jpg"
@@ -155,13 +119,13 @@ export default function HomePage() {
                 </p>
                 <Link
                   href="/stories/maria-ceramic-legacy"
-                  className="text-primary hover:underline font-[family-name:var(--font-dm-sans)]"
+                  className="text-primary hover:underline font-[family-name:var(--font-dm-sans)] transition-colors"
                 >
                   Read her story →
                 </Link>
               </CardContent>
             </Card>
-            <Card className="overflow-hidden">
+            <Card className="overflow-hidden card-hover">
               <div className="aspect-[4/3] relative">
                 <img
                   src="/colorful-miyuki-seed-bead-bracelet.jpg"
@@ -178,7 +142,7 @@ export default function HomePage() {
                 </p>
                 <Link
                   href="/stories/miyuki-beading-tradition"
-                  className="text-primary hover:underline font-[family-name:var(--font-dm-sans)]"
+                  className="text-primary hover:underline font-[family-name:var(--font-dm-sans)] transition-colors"
                 >
                   Discover the tradition →
                 </Link>
@@ -187,7 +151,7 @@ export default function HomePage() {
           </div>
           <div className="text-center">
             <Link href="/stories">
-              <Button size="lg" variant="outline" className="bg-background">
+              <Button size="lg" variant="outline" className="bg-background btn-hover">
                 Read All Stories
               </Button>
             </Link>
@@ -202,7 +166,7 @@ export default function HomePage() {
             Why Choose Handcraft?
           </h3>
           <div className="grid md:grid-cols-3 gap-8">
-            <Card>
+            <Card className="card-hover">
               <CardHeader>
                 <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Authentic Stories</CardTitle>
               </CardHeader>
@@ -212,7 +176,7 @@ export default function HomePage() {
                 </CardDescription>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="card-hover">
               <CardHeader>
                 <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Direct Connection</CardTitle>
               </CardHeader>
@@ -222,7 +186,7 @@ export default function HomePage() {
                 </CardDescription>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="card-hover">
               <CardHeader>
                 <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Quality Craftsmanship</CardTitle>
               </CardHeader>
