@@ -35,7 +35,7 @@ export function Header() {
           {/* Center - Logo only, larger */}
           <div className="flex justify-center">
             <Link href="/" className="flex items-center group">
-              <div className="relative w-12 h-12 transition-transform group-hover:scale-110">
+              <div className="relative w-20 h-20 transition-transform group-hover:scale-110">
                 <Image src="/logo-handcraft.png" alt="Handcraft Logo" fill className="object-contain" />
               </div>
             </Link>
