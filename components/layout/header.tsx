@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Menu } from "lucide-react"
@@ -12,85 +13,96 @@ export function Header() {
   const closeSheet = () => setIsOpen(false)
 
   return (
-    <header className="border-b border-border bg-card sticky top-0 z-50">
-      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold text-primary font-[family-name:var(--font-space-grotesk)]">
-          Handcraft
-        </Link>
+    <header className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-[95%] max-w-6xl">
+      <div className="bg-card/80 backdrop-blur-md border border-border rounded-2xl shadow-lg px-6 py-3">
+        <div className="flex items-center justify-between md:grid md:grid-cols-3 md:gap-8">
+          {/* Left side - Navigation (Desktop) */}
+          <nav className="hidden md:flex items-center space-x-6">
+            <Link
+              href="/productos"
+              className="text-muted-foreground hover:text-primary font-[family-name:var(--font-dm-sans)] transition-colors font-medium"
+            >
+              Productos
+            </Link>
+            <Link
+              href="/historias"
+              className="text-muted-foreground hover:text-primary font-[family-name:var(--font-dm-sans)] transition-colors font-medium"
+            >
+              Historias
+            </Link>
+          </nav>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-6">
-          <Link
-            href="/products"
-            className="text-muted-foreground hover:text-foreground font-[family-name:var(--font-dm-sans)] transition-colors"
-          >
-            Productos
-          </Link>
-          <Link
-            href="/stories"
-            className="text-muted-foreground hover:text-foreground font-[family-name:var(--font-dm-sans)] transition-colors"
-          >
-            Historias
-          </Link>
-          <Link
-            href="/contact"
-            className="text-muted-foreground hover:text-foreground font-[family-name:var(--font-dm-sans)] transition-colors"
-          >
-            Contacto
-          </Link>
-          <Link href="/login">
-            <Button variant="outline" className="btn-hover bg-transparent">
-              Iniciar Sesión
-            </Button>
-          </Link>
-          <Link href="/register">
-            <Button className="btn-hover">Comenzar</Button>
-          </Link>
-        </nav>
-
-        {/* Mobile Navigation */}
-        <Sheet open={isOpen} onOpenChange={setIsOpen}>
-          <SheetTrigger asChild className="md:hidden">
-            <Button variant="ghost" size="icon">
-              <Menu className="h-6 w-6" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-            <div className="flex flex-col space-y-6 mt-6">
-              <Link
-                href="/products"
-                className="text-lg font-[family-name:var(--font-dm-sans)] hover:text-primary transition-colors"
-                onClick={closeSheet}
-              >
-                Productos
-              </Link>
-              <Link
-                href="/stories"
-                className="text-lg font-[family-name:var(--font-dm-sans)] hover:text-primary transition-colors"
-                onClick={closeSheet}
-              >
-                Historias
-              </Link>
-              <Link
-                href="/contact"
-                className="text-lg font-[family-name:var(--font-dm-sans)] hover:text-primary transition-colors"
-                onClick={closeSheet}
-              >
-                Contacto
-              </Link>
-              <div className="flex flex-col space-y-3 pt-4">
-                <Link href="/login" onClick={closeSheet}>
-                  <Button variant="outline" className="w-full btn-hover bg-transparent">
-                    Iniciar Sesión
-                  </Button>
-                </Link>
-                <Link href="/register" onClick={closeSheet}>
-                  <Button className="w-full btn-hover">Comenzar</Button>
-                </Link>
+          {/* Center - Logo only, larger */}
+          <div className="flex justify-center">
+            <Link href="/" className="flex items-center group">
+              <div className="relative w-12 h-12 transition-transform group-hover:scale-110">
+                <Image src="/logo-handcraft.png" alt="Handcraft Logo" fill className="object-contain" />
               </div>
-            </div>
-          </SheetContent>
-        </Sheet>
+            </Link>
+          </div>
+
+          {/* Right side - Actions (Desktop) */}
+          <div className="hidden md:flex items-center justify-end space-x-4">
+            <Link
+              href="/contacto"
+              className="text-muted-foreground hover:text-primary font-[family-name:var(--font-dm-sans)] transition-colors font-medium"
+            >
+              Contacto
+            </Link>
+            <Link href="/iniciar-sesion">
+              <Button variant="outline" className="btn-hover bg-transparent">
+                Iniciar Sesión
+              </Button>
+            </Link>
+            <Link href="/registro">
+              <Button className="btn-hover">Comenzar</Button>
+            </Link>
+          </div>
+
+          {/* Mobile Navigation */}
+          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <SheetTrigger asChild className="md:hidden">
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+              <div className="flex flex-col space-y-6 mt-6">
+                <Link
+                  href="/productos"
+                  className="text-lg font-[family-name:var(--font-dm-sans)] hover:text-primary transition-colors"
+                  onClick={closeSheet}
+                >
+                  Productos
+                </Link>
+                <Link
+                  href="/historias"
+                  className="text-lg font-[family-name:var(--font-dm-sans)] hover:text-primary transition-colors"
+                  onClick={closeSheet}
+                >
+                  Historias
+                </Link>
+                <Link
+                  href="/contacto"
+                  className="text-lg font-[family-name:var(--font-dm-sans)] hover:text-primary transition-colors"
+                  onClick={closeSheet}
+                >
+                  Contacto
+                </Link>
+                <div className="flex flex-col space-y-3 pt-4">
+                  <Link href="/iniciar-sesion" onClick={closeSheet}>
+                    <Button variant="outline" className="w-full btn-hover bg-transparent">
+                      Iniciar Sesión
+                    </Button>
+                  </Link>
+                  <Link href="/registro" onClick={closeSheet}>
+                    <Button className="w-full btn-hover">Comenzar</Button>
+                  </Link>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   )

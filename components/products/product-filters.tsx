@@ -7,16 +7,16 @@ import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 
 export function ProductFilters() {
-  const [priceRange, setPriceRange] = useState([0, 500])
+  const [priceRange, setPriceRange] = useState([0, 2000000])
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
 
   const categories = [
-    { id: "ceramics", label: "Ceramics", count: 45 },
-    { id: "miyuki", label: "Miyuki Beadwork", count: 32 },
-    { id: "jewelry", label: "Jewelry", count: 28 },
+    { id: "ceramics", label: "Cerámicas", count: 45 },
+    { id: "miyuki", label: "Miyuki", count: 32 },
+    { id: "jewelry", label: "Joyería", count: 28 },
     { id: "textiles", label: "Textiles", count: 19 },
-    { id: "woodwork", label: "Woodwork", count: 15 },
-    { id: "glasswork", label: "Glasswork", count: 12 },
+    { id: "woodwork", label: "Madera", count: 15 },
+    { id: "glasswork", label: "Vidrio", count: 12 },
   ]
 
   const handleCategoryChange = (categoryId: string, checked: boolean) => {
@@ -32,7 +32,7 @@ export function ProductFilters() {
       {/* Categories */}
       <Card>
         <CardHeader>
-          <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Categories</CardTitle>
+          <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Categorías</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           {categories.map((category) => (
@@ -57,14 +57,21 @@ export function ProductFilters() {
       {/* Price Range */}
       <Card>
         <CardHeader>
-          <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Price Range</CardTitle>
+          <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Rango de Precio</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            <Slider value={priceRange} onValueChange={setPriceRange} max={500} min={0} step={10} className="w-full" />
+            <Slider
+              value={priceRange}
+              onValueChange={setPriceRange}
+              max={2000000}
+              min={0}
+              step={50000}
+              className="w-full"
+            />
             <div className="flex justify-between text-sm text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-              <span>${priceRange[0]}</span>
-              <span>${priceRange[1]}</span>
+              <span>${priceRange[0].toLocaleString("es-CO")} COP</span>
+              <span>${priceRange[1].toLocaleString("es-CO")} COP</span>
             </div>
           </div>
         </CardContent>
@@ -73,17 +80,19 @@ export function ProductFilters() {
       {/* Artisan Location */}
       <Card>
         <CardHeader>
-          <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Artisan Location</CardTitle>
+          <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Ubicación del Artesano</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          {["United States", "Japan", "Mexico", "Italy", "India"].map((location) => (
-            <div key={location} className="flex items-center space-x-2">
-              <Checkbox id={location} />
-              <Label htmlFor={location} className="text-sm font-[family-name:var(--font-dm-sans)] cursor-pointer">
-                {location}
-              </Label>
-            </div>
-          ))}
+          {["Bogotá", "Medellín", "Cartagena", "Ráquira, Boyacá", "Mompox, Bolívar", "La Chamba, Tolima"].map(
+            (location) => (
+              <div key={location} className="flex items-center space-x-2">
+                <Checkbox id={location} />
+                <Label htmlFor={location} className="text-sm font-[family-name:var(--font-dm-sans)] cursor-pointer">
+                  {location}
+                </Label>
+              </div>
+            ),
+          )}
         </CardContent>
       </Card>
     </div>

@@ -6,16 +6,16 @@ export function ContactInfo() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Contact Information</CardTitle>
+          <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Información de Contacto</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="flex items-start space-x-4">
             <Mail className="w-6 h-6 text-primary mt-1" />
             <div>
-              <h3 className="font-semibold font-[family-name:var(--font-space-grotesk)]">Email Support</h3>
-              <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">support@handcraft.com</p>
+              <h3 className="font-semibold font-[family-name:var(--font-space-grotesk)]">Soporte por Email</h3>
+              <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">soporte@handcraft.com</p>
               <p className="text-sm text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-                For general inquiries and support
+                Para consultas generales y soporte
               </p>
             </div>
           </div>
@@ -23,10 +23,12 @@ export function ContactInfo() {
           <div className="flex items-start space-x-4">
             <MessageCircle className="w-6 h-6 text-primary mt-1" />
             <div>
-              <h3 className="font-semibold font-[family-name:var(--font-space-grotesk)]">Live Chat</h3>
-              <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">Available on our platform</p>
+              <h3 className="font-semibold font-[family-name:var(--font-space-grotesk)]">Chat en Vivo</h3>
+              <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">
+                Disponible en nuestra plataforma
+              </p>
               <p className="text-sm text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-                Connect directly with artisans
+                Conecta directamente con los artesanos
               </p>
             </div>
           </div>
@@ -34,10 +36,10 @@ export function ContactInfo() {
           <div className="flex items-start space-x-4">
             <Clock className="w-6 h-6 text-primary mt-1" />
             <div>
-              <h3 className="font-semibold font-[family-name:var(--font-space-grotesk)]">Response Time</h3>
-              <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">Within 24 hours</p>
+              <h3 className="font-semibold font-[family-name:var(--font-space-grotesk)]">Tiempo de Respuesta</h3>
+              <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">Dentro de 24 horas</p>
               <p className="text-sm text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-                Monday - Friday, 9 AM - 6 PM EST
+                Lunes - Viernes, 9 AM - 6 PM COT
               </p>
             </div>
           </div>
@@ -45,12 +47,12 @@ export function ContactInfo() {
           <div className="flex items-start space-x-4">
             <MapPin className="w-6 h-6 text-primary mt-1" />
             <div>
-              <h3 className="font-semibold font-[family-name:var(--font-space-grotesk)]">Global Community</h3>
+              <h3 className="font-semibold font-[family-name:var(--font-space-grotesk)]">Comunidad Colombiana</h3>
               <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-                Connecting artisans worldwide
+                Conectando artesanos de toda Colombia
               </p>
               <p className="text-sm text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-                From Mexico to Japan to Italy
+                Desde Cartagena hasta Medellín y Bogotá
               </p>
             </div>
           </div>
@@ -59,33 +61,34 @@ export function ContactInfo() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Frequently Asked Questions</CardTitle>
+          <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Preguntas Frecuentes</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
             <h4 className="font-semibold mb-2 font-[family-name:var(--font-space-grotesk)]">
-              How do I contact an artisan directly?
+              ¿Cómo contacto directamente a un artesano?
             </h4>
             <p className="text-sm text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-              Visit any product page and click "Contact Artisan" to start a conversation about custom orders or
-              questions.
+              Visita cualquier página de producto y haz clic en "Contactar Artesano" para iniciar una conversación sobre
+              pedidos personalizados o preguntas.
             </p>
           </div>
           <div>
             <h4 className="font-semibold mb-2 font-[family-name:var(--font-space-grotesk)]">
-              How do I become a seller?
+              ¿Cómo me convierto en vendedor?
             </h4>
             <p className="text-sm text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-              Click "Become a Seller" on our homepage to create your artisan profile and start listing your handcrafted
-              items.
+              Haz clic en "Convertirse en Vendedor" en nuestra página principal para crear tu perfil de artesano y
+              comenzar a listar tus productos hechos a mano.
             </p>
           </div>
           <div>
             <h4 className="font-semibold mb-2 font-[family-name:var(--font-space-grotesk)]">
-              What payment methods do you accept?
+              ¿Qué métodos de pago aceptan?
             </h4>
             <p className="text-sm text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-              We accept all major credit cards, PayPal, and other secure payment methods through our platform.
+              Aceptamos todas las tarjetas de crédito principales, PSE, Nequi y otros métodos de pago seguros a través
+              de nuestra plataforma.
             </p>
           </div>
         </CardContent>

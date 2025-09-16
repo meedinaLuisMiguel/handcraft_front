@@ -21,8 +21,8 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: "Handcraft Marketplace",
-  description: "Connect with artisans and discover unique handcrafted items",
+  title: "Handcraft - Marketplace de Artesanías",
+  description: "Conecta con artesanos y descubre artesanías únicas hechas a mano",
   generator: "v0.app",
 }
 
@@ -32,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="es">
       <body
         className={`font-sans ${GeistSans.variable} ${GeistMono.variable} ${spaceGrotesk.variable} ${dmSans.variable} flex flex-col min-h-screen`}
       >

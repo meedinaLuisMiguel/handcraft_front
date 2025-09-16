@@ -4,12 +4,12 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 
 const categories = [
-  { id: "all", label: "All Stories", count: 24 },
-  { id: "artisan-profiles", label: "Artisan Profiles", count: 8 },
-  { id: "craft-techniques", label: "Craft Techniques", count: 6 },
-  { id: "cultural-heritage", label: "Cultural Heritage", count: 5 },
-  { id: "behind-the-scenes", label: "Behind the Scenes", count: 3 },
-  { id: "sustainability", label: "Sustainability", count: 2 },
+  { id: "all", label: "Todas las Historias", count: 24 },
+  { id: "artisan-profiles", label: "Perfiles de Artesanos", count: 8 },
+  { id: "craft-techniques", label: "Técnicas Artesanales", count: 6 },
+  { id: "cultural-heritage", label: "Patrimonio Cultural", count: 5 },
+  { id: "behind-the-scenes", label: "Detrás de Escena", count: 3 },
+  { id: "sustainability", label: "Sostenibilidad", count: 2 },
 ]
 
 export function StoriesCategories() {

@@ -2,71 +2,70 @@
 
 import { ProductCard } from "./product-card"
 
-// Mock product data
 const mockProducts = [
   {
     id: "1",
-    name: "Handcrafted Ceramic Bowl",
-    price: 85,
+    name: "Tazón de Cerámica Artesanal",
+    price: 340000,
     image: "/handmade-ceramic-bowl-with-blue-glaze.jpg",
-    artisan: "Maria Rodriguez",
-    category: "Ceramics",
-    location: "Mexico",
+    artisan: "María Rodríguez",
+    category: "Cerámicas",
+    location: "Ráquira, Boyacá",
     rating: 4.8,
     reviews: 24,
   },
   {
     id: "2",
-    name: "Miyuki Seed Bead Bracelet",
-    price: 45,
+    name: "Pulsera de Cuentas Miyuki",
+    price: 180000,
     image: "/colorful-miyuki-seed-bead-bracelet.jpg",
-    artisan: "Yuki Tanaka",
+    artisan: "Ana Lucía Gómez",
     category: "Miyuki",
-    location: "Japan",
+    location: "Medellín, Antioquia",
     rating: 4.9,
     reviews: 18,
   },
   {
     id: "3",
-    name: "Sterling Silver Ring",
-    price: 120,
+    name: "Anillo de Plata Sterling",
+    price: 480000,
     image: "/handmade-sterling-silver-ring-with-gemstone.jpg",
-    artisan: "David Chen",
-    category: "Jewelry",
-    location: "United States",
+    artisan: "Carlos Mendoza",
+    category: "Joyería",
+    location: "Mompox, Bolívar",
     rating: 4.7,
     reviews: 31,
   },
   {
     id: "4",
-    name: "Woven Wall Hanging",
-    price: 95,
+    name: "Tapiz Tejido de Pared",
+    price: 380000,
     image: "/macrame-wall-hanging-with-natural-fibers.jpg",
-    artisan: "Sarah Johnson",
+    artisan: "Isabel Vargas",
     category: "Textiles",
-    location: "United States",
+    location: "Guacamayas, Boyacá",
     rating: 4.6,
     reviews: 15,
   },
   {
     id: "5",
-    name: "Ceramic Vase Set",
-    price: 150,
+    name: "Set de Jarrones Cerámicos",
+    price: 600000,
     image: "/set-of-three-ceramic-vases-with-earth-tones.jpg",
     artisan: "Antonio Silva",
-    category: "Ceramics",
-    location: "Italy",
+    category: "Cerámicas",
+    location: "La Chamba, Tolima",
     rating: 4.9,
     reviews: 42,
   },
   {
     id: "6",
-    name: "Miyuki Earrings",
-    price: 35,
+    name: "Aretes Miyuki Delicados",
+    price: 140000,
     image: "/delicate-miyuki-bead-earrings-in-pastel-colors.jpg",
-    artisan: "Hiroshi Sato",
+    artisan: "Sofía Herrera",
     category: "Miyuki",
-    location: "Japan",
+    location: "Cartagena, Bolívar",
     rating: 4.8,
     reviews: 22,
   },
@@ -77,14 +76,14 @@ export function ProductGrid() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-          Showing {mockProducts.length} products
+          Mostrando {mockProducts.length} productos
         </p>
         <select className="border border-border rounded-md px-3 py-2 text-sm font-[family-name:var(--font-dm-sans)]">
-          <option>Sort by: Featured</option>
-          <option>Price: Low to High</option>
-          <option>Price: High to Low</option>
-          <option>Newest First</option>
-          <option>Most Popular</option>
+          <option>Ordenar por: Destacados</option>
+          <option>Precio: Menor a Mayor</option>
+          <option>Precio: Mayor a Menor</option>
+          <option>Más Recientes</option>
+          <option>Más Populares</option>
         </select>
       </div>
 

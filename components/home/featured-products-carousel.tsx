@@ -9,56 +9,56 @@ import Link from "next/link"
 const featuredProducts = [
   {
     id: "1",
-    name: "Handcrafted Ceramic Bowl",
-    price: 85,
+    name: "Tazón de Cerámica Artesanal",
+    price: 340000,
     image: "/beautiful-ceramic-bowl-with-earth-tones.jpg",
-    artisan: "Maria Rodriguez",
-    category: "Ceramics",
-    location: "Mexico",
+    artisan: "María Rodríguez",
+    category: "Cerámicas",
+    location: "Ráquira, Boyacá",
     rating: 4.8,
     reviews: 24,
   },
   {
     id: "2",
-    name: "Miyuki Seed Bead Bracelet",
-    price: 45,
+    name: "Pulsera de Cuentas Miyuki",
+    price: 180000,
     image: "/colorful-miyuki-seed-bead-bracelet.jpg",
-    artisan: "Yuki Tanaka",
+    artisan: "Ana Lucía Gómez",
     category: "Miyuki",
-    location: "Japan",
+    location: "Medellín, Antioquia",
     rating: 4.9,
     reviews: 18,
   },
   {
     id: "3",
-    name: "Sterling Silver Ring",
-    price: 120,
+    name: "Anillo de Plata Sterling",
+    price: 480000,
     image: "/handmade-sterling-silver-ring-with-gemstone.jpg",
-    artisan: "David Chen",
-    category: "Jewelry",
-    location: "United States",
+    artisan: "Carlos Mendoza",
+    category: "Joyería",
+    location: "Mompox, Bolívar",
     rating: 4.7,
     reviews: 31,
   },
   {
     id: "4",
-    name: "Ceramic Vase Set",
-    price: 150,
+    name: "Set de Jarrones Cerámicos",
+    price: 600000,
     image: "/set-of-three-ceramic-vases-with-earth-tones.jpg",
     artisan: "Antonio Silva",
-    category: "Ceramics",
-    location: "Italy",
+    category: "Cerámicas",
+    location: "La Chamba, Tolima",
     rating: 4.9,
     reviews: 42,
   },
   {
     id: "5",
-    name: "Woven Wall Hanging",
-    price: 95,
+    name: "Tapiz Tejido de Pared",
+    price: 380000,
     image: "/macrame-wall-hanging-with-natural-fibers.jpg",
-    artisan: "Sarah Johnson",
+    artisan: "Isabel Vargas",
     category: "Textiles",
-    location: "United States",
+    location: "Guacamayas, Boyacá",
     rating: 4.6,
     reviews: 15,
   },
@@ -94,13 +94,15 @@ export function FeaturedProductsCarousel() {
                     </div>
                     <h3 className="font-semibold mb-1 font-[family-name:var(--font-space-grotesk)]">{product.name}</h3>
                     <p className="text-sm text-muted-foreground mb-2 font-[family-name:var(--font-dm-sans)]">
-                      by {product.artisan} • {product.location}
+                      por {product.artisan} • {product.location}
                     </p>
                     <div className="flex items-center justify-between">
-                      <span className="text-lg font-bold text-primary">${product.price}</span>
-                      <Link href={`/products/${product.id}`}>
+                      <span className="text-lg font-bold text-primary">
+                        ${product.price.toLocaleString("es-CO")} COP
+                      </span>
+                      <Link href={`/productos/${product.id}`}>
                         <Button size="sm" className="btn-hover">
-                          View Details
+                          Ver Detalles
                         </Button>
                       </Link>
                     </div>

@@ -6,7 +6,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { FloatingLabelInput } from "@/components/ui/floating-label-input"
+import { WhiteInput } from "@/components/ui/white-input"
 
 export function LoginForm() {
   const [email, setEmail] = useState("")
@@ -20,16 +20,11 @@ export function LoginForm() {
     setError("")
 
     try {
-      // TODO: Implement actual authentication logic
       console.log("[v0] Login attempt:", { email })
-
-      // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 1000))
-
-      // For now, just show success
-      alert("Login successful! (Demo mode)")
+      alert("¡Inicio de sesión exitoso! (Modo demo)")
     } catch (err) {
-      setError("Invalid email or password")
+      setError("Correo electrónico o contraseña inválidos")
     } finally {
       setIsLoading(false)
     }
@@ -38,7 +33,7 @@ export function LoginForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Sign In</CardTitle>
+        <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Iniciar Sesión</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -48,24 +43,24 @@ export function LoginForm() {
             </Alert>
           )}
 
-          <FloatingLabelInput
-            label="Email Address"
+          <WhiteInput
+            label="Correo Electrónico"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
 
-          <FloatingLabelInput
-            label="Password"
+          <WhiteInput
+            label="Contraseña"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
 
-          <Button type="submit" className="w-full" disabled={isLoading}>
-            {isLoading ? "Signing In..." : "Sign In"}
+          <Button type="submit" className="w-full btn-hover" disabled={isLoading}>
+            {isLoading ? "Iniciando Sesión..." : "Iniciar Sesión"}
           </Button>
         </form>
       </CardContent>
