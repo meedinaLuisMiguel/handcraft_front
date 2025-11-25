@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Menu } from "lucide-react"
 import { useState } from "react"
+import { usePathname } from "next/navigation"
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -44,12 +45,12 @@ export function Header() {
           {/* Right side - Actions (Desktop) */}
           <div className="hidden md:flex items-center justify-end space-x-4">
             <Link
-              href="/contacto"
+              href="/contactPage"
               className="text-muted-foreground hover:text-primary font-[family-name:var(--font-dm-sans)] transition-colors font-medium"
             >
               Contacto
             </Link>
-            <Link href="/iniciar-sesion">
+            <Link href="/login">
               <Button variant="outline" className="btn-hover bg-transparent">
                 Iniciar Sesión
               </Button>
@@ -76,21 +77,21 @@ export function Header() {
                   Productos
                 </Link>
                 <Link
-                  href="/historias"
+                  href="/historyPage"
                   className="text-lg font-[family-name:var(--font-dm-sans)] hover:text-primary transition-colors"
                   onClick={closeSheet}
                 >
                   Historias
                 </Link>
                 <Link
-                  href="/contacto"
+                  href="/contactpage"
                   className="text-lg font-[family-name:var(--font-dm-sans)] hover:text-primary transition-colors"
                   onClick={closeSheet}
                 >
                   Contacto
                 </Link>
                 <div className="flex flex-col space-y-3 pt-4">
-                  <Link href="/iniciar-sesion" onClick={closeSheet}>
+                  <Link href="/login" onClick={closeSheet}>
                     <Button variant="outline" className="w-full btn-hover bg-transparent">
                       Iniciar Sesión
                     </Button>

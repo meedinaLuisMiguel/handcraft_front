@@ -100,7 +100,7 @@ export function FeaturedProductsCarousel() {
                       <span className="text-lg font-bold text-primary">
                         ${product.price.toLocaleString("es-CO")} COP
                       </span>
-                      <Link href={`/productos/${product.id}`}>
+                      <Link href={`/products/${product.id}`}>
                         <Button size="sm" className="btn-hover">
                           Ver Detalles
                         </Button>

@@ -18,11 +18,12 @@ export function ProductDetail({ productId }: ProductDetailProps) {
   const [isFavorited, setIsFavorited] = useState(false)
   const [showContactModal, setShowContactModal] = useState(false)
 
-  // Mock product data - in real app, fetch based on productId
+  // Datos simulados traducidos al español latino
   const product = {
     id: productId,
-    name: "Handcrafted Ceramic Bowl",
-    price: 85,
+    name: "Tazón de Cerámica Artesanal",
+    price: 85000, 
+    currency: "COP",
     images: [
       "/handmade-ceramic-bowl-with-blue-glaze-main-view.jpg",
       "/beautiful-ceramic-bowl-with-earth-tones.jpg",
@@ -30,29 +31,29 @@ export function ProductDetail({ productId }: ProductDetailProps) {
       "/placeholder-ierij.png",
     ],
     artisan: {
-      name: "Maria Rodriguez",
+      name: "María Rodríguez",
       avatar: "/placeholder.svg",
-      location: "Oaxaca, Mexico",
+      location: "Ráquira, Boyacá",
       yearsActive: 15,
       totalSales: 234,
     },
-    category: "Ceramics",
+    category: "Cerámicas",
     rating: 4.8,
     reviews: 24,
     description:
-      "This beautiful ceramic bowl is handcrafted using traditional techniques passed down through generations. Each piece is unique, featuring a stunning blue glaze that catches the light beautifully. Perfect for serving or as a decorative piece.",
+      "Este hermoso tazón de cerámica está hecho a mano utilizando técnicas tradicionales transmitidas de generación en generación. Cada pieza es única y presenta un impresionante esmalte azul que captura la luz maravillosamente. Perfecto para servir o como pieza decorativa.",
     story:
-      "Maria learned pottery from her grandmother in the mountains of Oaxaca. Each bowl takes 3 days to complete, from shaping the clay to the final firing. The blue glaze is made from local minerals, giving each piece its distinctive character.",
-    dimensions: '8" diameter x 3" height',
-    materials: "High-fire stoneware clay, lead-free glaze",
-    careInstructions: "Hand wash recommended, microwave and dishwasher safe",
-    shippingTime: "5-7 business days",
+      "María aprendió alfarería de su abuela en las montañas de Boyacá. Cada tazón tarda 3 días en completarse, desde el modelado de la arcilla hasta la cocción final. El esmalte azul está hecho de minerales locales, dando a cada pieza su carácter distintivo.",
+    dimensions: '20cm diámetro x 8cm alto',
+    materials: "Arcilla de gres de alta temperatura, esmalte sin plomo",
+    careInstructions: "Se recomienda lavar a mano, apto para microondas y lavavajillas",
+    shippingTime: "5-7 días hábiles",
   }
 
   return (
     <>
       <div className="grid lg:grid-cols-2 gap-12">
-        {/* Product Images */}
+        {/* Imágenes del Producto */}
         <div className="space-y-4">
           <div className="aspect-square relative overflow-hidden rounded-lg bg-muted">
             <Image
@@ -73,7 +74,7 @@ export function ProductDetail({ productId }: ProductDetailProps) {
               >
                 <Image
                   src={image || "/placeholder.svg"}
-                  alt={`${product.name} view ${index + 1}`}
+                  alt={`${product.name} vista ${index + 1}`}
                   fill
                   className="object-cover"
                 />
@@ -82,7 +83,7 @@ export function ProductDetail({ productId }: ProductDetailProps) {
           </div>
         </div>
 
-        {/* Product Info */}
+        {/* Información del Producto */}
         <div className="space-y-6">
           <div>
             <Badge className="mb-2">{product.category}</Badge>
@@ -92,19 +93,19 @@ export function ProductDetail({ productId }: ProductDetailProps) {
                 <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
                 <span className="font-[family-name:var(--font-dm-sans)]">{product.rating}</span>
                 <span className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-                  ({product.reviews} reviews)
+                  ({product.reviews} reseñas)
                 </span>
               </div>
             </div>
             <p className="text-3xl font-bold text-primary font-[family-name:var(--font-space-grotesk)]">
-              ${product.price}
+              ${product.price.toLocaleString("es-CO")} {product.currency}
             </p>
           </div>
 
-          {/* Artisan Info */}
+          {/* Información del Artesano */}
           <Card>
             <CardHeader>
-              <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Meet the Artisan</CardTitle>
+              <CardTitle className="font-[family-name:var(--font-space-grotesk)]">Conoce al Artesano</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-4">
@@ -119,14 +120,14 @@ export function ProductDetail({ productId }: ProductDetailProps) {
                     <span className="font-[family-name:var(--font-dm-sans)]">{product.artisan.location}</span>
                   </div>
                   <p className="text-sm text-muted-foreground font-[family-name:var(--font-dm-sans)]">
-                    {product.artisan.yearsActive} years crafting • {product.artisan.totalSales} items sold
+                    {product.artisan.yearsActive} años creando • {product.artisan.totalSales} ventas
                   </p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          {/* Actions */}
+          {/* Acciones */}
           <div className="flex gap-3">
             <Button
               onClick={() => setIsFavorited(!isFavorited)}
@@ -136,56 +137,56 @@ export function ProductDetail({ productId }: ProductDetailProps) {
             >
               <Heart className={`w-5 h-5 ${isFavorited ? "fill-current" : ""}`} />
             </Button>
-            <Button className="flex-1">Add to Cart</Button>
+            <Button className="flex-1 btn-hover">Añadir al Carrito</Button>
             <Button
               variant="outline"
-              className="flex items-center gap-2 bg-transparent"
+              className="flex items-center gap-2 bg-transparent btn-hover"
               onClick={() => setShowContactModal(true)}
             >
               <MessageCircle className="w-4 h-4" />
-              Contact Artisan
+              Contactar Artesano
             </Button>
           </div>
 
-          {/* Product Details */}
+          {/* Detalles Técnicos */}
           <div className="space-y-4">
             <div>
-              <h3 className="font-semibold mb-2 font-[family-name:var(--font-space-grotesk)]">Description</h3>
+              <h3 className="font-semibold mb-2 font-[family-name:var(--font-space-grotesk)]">Descripción</h3>
               <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">{product.description}</p>
             </div>
 
             <div>
-              <h3 className="font-semibold mb-2 font-[family-name:var(--font-space-grotesk)]">Artisan's Story</h3>
+              <h3 className="font-semibold mb-2 font-[family-name:var(--font-space-grotesk)]">Historia</h3>
               <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">{product.story}</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div>
-                <h4 className="font-medium font-[family-name:var(--font-space-grotesk)]">Dimensions</h4>
+                <h4 className="font-medium font-[family-name:var(--font-space-grotesk)]">Dimensiones</h4>
                 <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">{product.dimensions}</p>
               </div>
               <div>
-                <h4 className="font-medium font-[family-name:var(--font-space-grotesk)]">Materials</h4>
+                <h4 className="font-medium font-[family-name:var(--font-space-grotesk)]">Materiales</h4>
                 <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">{product.materials}</p>
               </div>
               <div>
-                <h4 className="font-medium font-[family-name:var(--font-space-grotesk)]">Care Instructions</h4>
+                <h4 className="font-medium font-[family-name:var(--font-space-grotesk)]">Cuidados</h4>
                 <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">
                   {product.careInstructions}
                 </p>
               </div>
               <div>
-                <h4 className="font-medium font-[family-name:var(--font-space-grotesk)]">Shipping</h4>
+                <h4 className="font-medium font-[family-name:var(--font-space-grotesk)]">Envío</h4>
                 <p className="text-muted-foreground font-[family-name:var(--font-dm-sans)]">{product.shippingTime}</p>
               </div>
             </div>
           </div>
 
-          {/* Trust Signals */}
+          {/* Señales de Confianza */}
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
             <div className="flex items-center gap-1">
               <Shield className="w-4 h-4" />
-              <span className="font-[family-name:var(--font-dm-sans)]">Authenticity Guaranteed</span>
+              <span className="font-[family-name:var(--font-dm-sans)]">Autenticidad Garantizada</span>
             </div>
           </div>
         </div>

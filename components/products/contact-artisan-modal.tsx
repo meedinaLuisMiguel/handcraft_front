@@ -27,7 +27,7 @@ interface ContactArtisanModalProps {
 
 export function ContactArtisanModal({ isOpen, onClose, artisan, product }: ContactArtisanModalProps) {
   const [message, setMessage] = useState("")
-  const [subject, setSubject] = useState(`Inquiry about ${product.name}`)
+  const [subject, setSubject] = useState(`Consulta sobre ${product.name}`)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -35,22 +35,20 @@ export function ContactArtisanModal({ isOpen, onClose, artisan, product }: Conta
     setIsSubmitting(true)
 
     try {
-      // TODO: Implement actual message sending
-      console.log("[v0] Sending message to artisan:", {
+      console.log("[v0] Enviando mensaje al artesano:", {
         artisan: artisan.name,
         product: product.name,
         subject,
         message,
       })
 
-      // Simulate API call
+      // Simulación de llamada a API
       await new Promise((resolve) => setTimeout(resolve, 1000))
 
-      // Close modal and show success
       onClose()
-      alert("Message sent successfully! The artisan will respond within 24 hours.")
+      alert("¡Mensaje enviado exitosamente! El artesano te responderá pronto.")
     } catch (error) {
-      console.error("Error sending message:", error)
+      console.error("Error al enviar mensaje:", error)
     } finally {
       setIsSubmitting(false)
     }
@@ -60,13 +58,13 @@ export function ContactArtisanModal({ isOpen, onClose, artisan, product }: Conta
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="font-[family-name:var(--font-space-grotesk)]">Contact Artisan</DialogTitle>
+          <DialogTitle className="font-[family-name:var(--font-space-grotesk)]">Contactar al Artesano</DialogTitle>
           <DialogDescription className="font-[family-name:var(--font-dm-sans)]">
-            Send a message directly to the artisan about this product or custom orders.
+            Envía un mensaje directo al artesano sobre este producto o pedidos personalizados.
           </DialogDescription>
         </DialogHeader>
 
-        {/* Artisan Info */}
+        {/* Información del Artesano */}
         <div className="flex items-center gap-3 p-4 bg-muted rounded-lg">
           <Avatar className="w-12 h-12">
             <AvatarImage src={artisan.avatar || "/placeholder.svg"} alt={artisan.name} />
@@ -84,7 +82,7 @@ export function ContactArtisanModal({ isOpen, onClose, artisan, product }: Conta
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="subject" className="font-[family-name:var(--font-dm-sans)]">
-              Subject
+              Asunto
             </Label>
             <Input
               id="subject"
@@ -96,13 +94,13 @@ export function ContactArtisanModal({ isOpen, onClose, artisan, product }: Conta
 
           <div className="space-y-2">
             <Label htmlFor="message" className="font-[family-name:var(--font-dm-sans)]">
-              Message
+              Mensaje
             </Label>
             <Textarea
               id="message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Hi! I'm interested in your work and would love to learn more about..."
+              placeholder="¡Hola! Estoy interesado en tu trabajo y me gustaría saber más sobre..."
               rows={4}
               required
               className="font-[family-name:var(--font-dm-sans)]"
@@ -111,10 +109,10 @@ export function ContactArtisanModal({ isOpen, onClose, artisan, product }: Conta
 
           <div className="flex justify-end space-x-2">
             <Button type="button" variant="outline" onClick={onClose}>
-              Cancel
+              Cancelar
             </Button>
             <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? "Sending..." : "Send Message"}
+              {isSubmitting ? "Enviando..." : "Enviar Mensaje"}
             </Button>
           </div>
         </form>
