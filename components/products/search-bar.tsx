@@ -12,8 +12,7 @@ export function SearchBar() {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
-    // TODO: Implement search functionality
-    console.log("[v0] Searching for:", searchQuery)
+    console.log("[v0] Buscando:", searchQuery)
   }
 
   return (
@@ -22,13 +21,13 @@ export function SearchBar() {
         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
         <Input
           type="text"
-          placeholder="Search for ceramics, miyuki, jewelry..."
+          placeholder="Buscar cerámicas, miyuki, joyería..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="pl-10 font-[family-name:var(--font-dm-sans)]"
         />
       </div>
-      <Button type="submit">Search</Button>
+      <Button type="submit">Buscar</Button>
     </form>
   )
 }
