@@ -2,7 +2,6 @@ import { Header } from "@/components/layout/header"
 import { StoriesHero } from "@/components/stories/stories-hero"
 import { StoriesCategories } from "@/components/stories/stories-categories"
 import { StoriesGrid } from "@/components/stories/stories-grid"
-import { Footer } from "@/components/layout/footer"
 
 export default function StoriesPage() {
   return (
@@ -15,7 +14,6 @@ export default function StoriesPage() {
           <StoriesGrid />
         </div>
       </div>
-      <Footer />
     </div>
   )
 }

@@ -7,7 +7,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-background">
       <Header />
 
-      <div className="pt-20">
+      <div className="pt-35">
         <div className="container mx-auto px-4 py-12">
           <div className="text-center mb-12">
             <h1 className="text-4xl font-bold mb-4 font-[family-name:var(--font-space-grotesk)]">Contáctanos</h1>

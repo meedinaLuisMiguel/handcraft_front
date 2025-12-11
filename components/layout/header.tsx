@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Menu } from "lucide-react"
 import { useState } from "react"
-import { usePathname } from "next/navigation"
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -14,7 +13,7 @@ export function Header() {
   const closeSheet = () => setIsOpen(false)
 
   return (
-    <header className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-[95%] max-w-6xl">
+    <header className="fixed top-4 left-1/2 transform -translate-x-1/2 z-[100] w-[95%] max-w-6xl">
       <div className="bg-card/80 backdrop-blur-md border border-border rounded-2xl shadow-lg px-6 py-3">
         <div className="flex items-center justify-between md:grid md:grid-cols-3 md:gap-8">
           {/* Left side - Navigation (Desktop) */}
@@ -26,7 +25,7 @@ export function Header() {
               Productos
             </Link>
             <Link
-              href="/historias"
+              href="/historyPage"
               className="text-muted-foreground hover:text-primary font-[family-name:var(--font-dm-sans)] transition-colors font-medium"
             >
               Historias
@@ -45,19 +44,24 @@ export function Header() {
           {/* Right side - Actions (Desktop) */}
           <div className="hidden md:flex items-center justify-end space-x-4">
             <Link
-              href="/contactPage"
+              href="/contact"
               className="text-muted-foreground hover:text-primary font-[family-name:var(--font-dm-sans)] transition-colors font-medium"
             >
               Contacto
             </Link>
-            <Link href="/login">
-              <Button variant="outline" className="btn-hover bg-transparent">
+            
+            {/* CORRECCIÓN: Uso de asChild para evitar button dentro de a */}
+            <Button variant="outline" className="btn-hover bg-transparent" asChild>
+              <Link href="/login">
                 Iniciar Sesión
-              </Button>
-            </Link>
-            <Link href="/registro">
-              <Button className="btn-hover">Comenzar</Button>
-            </Link>
+              </Link>
+            </Button>
+            
+            <Button className="btn-hover" asChild>
+              <Link href="/registro">
+                Comenzar
+              </Link>
+            </Button>
           </div>
 
           {/* Mobile Navigation */}
@@ -67,7 +71,7 @@ export function Header() {
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+            <SheetContent side="right" className="w-[300px] sm:w-[400px] z-[101]">
               <div className="flex flex-col space-y-6 mt-6">
                 <Link
                   href="/productos"
@@ -84,21 +88,23 @@ export function Header() {
                   Historias
                 </Link>
                 <Link
-                  href="/contactpage"
+                  href="/contact"
                   className="text-lg font-[family-name:var(--font-dm-sans)] hover:text-primary transition-colors"
                   onClick={closeSheet}
                 >
                   Contacto
                 </Link>
                 <div className="flex flex-col space-y-3 pt-4">
-                  <Link href="/login" onClick={closeSheet}>
-                    <Button variant="outline" className="w-full btn-hover bg-transparent">
+                  <Button variant="outline" className="w-full btn-hover bg-transparent" asChild onClick={closeSheet}>
+                    <Link href="/login">
                       Iniciar Sesión
-                    </Button>
-                  </Link>
-                  <Link href="/registro" onClick={closeSheet}>
-                    <Button className="w-full btn-hover">Comenzar</Button>
-                  </Link>
+                    </Link>
+                  </Button>
+                  <Button className="w-full btn-hover" asChild onClick={closeSheet}>
+                    <Link href="/registro">
+                      Comenzar
+                    </Link>
+                  </Button>
                 </div>
               </div>
             </SheetContent>

@@ -22,9 +22,10 @@ interface StoryCardProps {
 }
 
 export function StoryCard({ story, featured = false }: StoryCardProps) {
+  // CORRECCIÓN: Enlaces apuntando a /historias en lugar de /stories
   if (featured) {
     return (
-      <Link href={`/stories/${story.slug}`}>
+      <Link href={`/historias/${story.slug}`}>
         <Card className="group hover:shadow-lg transition-shadow duration-200 cursor-pointer overflow-hidden">
           <div className="grid lg:grid-cols-2 gap-0">
             <div className="aspect-[4/3] lg:aspect-auto relative overflow-hidden">
@@ -61,7 +62,7 @@ export function StoryCard({ story, featured = false }: StoryCardProps) {
   }
 
   return (
-    <Link href={`/stories/${story.slug}`}>
+    <Link href={`/historias/${story.slug}`}>
       <Card className="group hover:shadow-lg transition-shadow duration-200 cursor-pointer overflow-hidden">
         <div className="aspect-[4/3] relative overflow-hidden">
           <Image

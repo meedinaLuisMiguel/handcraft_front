@@ -3,69 +3,69 @@ import { StoryCard } from "./story-card"
 const stories = [
   {
     slug: "maria-ceramic-legacy",
-    title: "Three Generations of Ceramic Mastery",
+    title: "Tres generaciones de maestría en cerámica",
     excerpt:
-      "Maria Rodriguez shares how her grandmother's techniques from Oaxaca continue to inspire her contemporary ceramic work.",
-    category: "Artisan Profiles",
+      "Maria Rodriguez comparte cómo las técnicas de su abuela en Oaxaca continúan inspirando su trabajo contemporáneo en cerámica.",
+    category: "Perfiles de Artesanos",
     author: "Maria Rodriguez",
-    date: "January 15, 2024",
-    readTime: "5 min read",
+    date: "15 de enero de 2024",
+    readTime: "5 min de lectura",
     image: "/beautiful-ceramic-bowl-with-earth-tones.jpg",
     featured: true,
   },
   {
     slug: "miyuki-beading-tradition",
-    title: "The Ancient Art of Miyuki Beadwork",
-    excerpt: "Exploring the centuries-old Japanese tradition of seed bead weaving and its modern interpretations.",
-    category: "Cultural Heritage",
+    title: "El arte antiguo del abalorio Miyuki",
+    excerpt: "Explorando la tradición japonesa centenaria del tejido con cuentas y sus interpretaciones modernas.",
+    category: "Herencia Cultural",
     author: "Yuki Tanaka",
-    date: "January 12, 2024",
-    readTime: "7 min read",
+    date: "12 de enero de 2024",
+    readTime: "7 min de lectura",
     image: "/colorful-miyuki-seed-bead-bracelet.jpg",
     featured: false,
   },
   {
     slug: "sustainable-ceramics",
-    title: "Creating Beauty from Local Clay",
+    title: "Creando belleza con arcilla local",
     excerpt:
-      "How artisans are embracing sustainable practices by using locally sourced materials and traditional firing methods.",
-    category: "Sustainability",
+      "Cómo los artesanos están adoptando prácticas sostenibles al usar materiales locales y métodos tradicionales de cocción.",
+    category: "Sostenibilidad",
     author: "David Chen",
-    date: "January 10, 2024",
-    readTime: "4 min read",
+    date: "10 de enero de 2024",
+    readTime: "4 min de lectura",
     image: "/set-of-three-ceramic-vases-with-earth-tones.jpg",
     featured: false,
   },
   {
     slug: "silver-smithing-techniques",
-    title: "The Meditative Art of Silver Smithing",
-    excerpt: "Behind the scenes with master silversmith Elena Vasquez as she transforms raw metal into wearable art.",
-    category: "Craft Techniques",
+    title: "El arte meditativo de la platería",
+    excerpt: "Detrás de escena con la maestra platera Elena Vasquez mientras transforma metal en arte usable.",
+    category: "Técnicas Artesanales",
     author: "Elena Vasquez",
-    date: "January 8, 2024",
-    readTime: "6 min read",
+    date: "8 de enero de 2024",
+    readTime: "6 min de lectura",
     image: "/handmade-sterling-silver-ring-with-gemstone.jpg",
     featured: false,
   },
   {
     slug: "textile-weaving-heritage",
-    title: "Weaving Stories into Fabric",
-    excerpt: "The cultural significance of traditional weaving patterns and how they preserve ancestral knowledge.",
-    category: "Cultural Heritage",
+    title: "Tejiendo historias en tela",
+    excerpt: "La importancia cultural de los patrones de tejido tradicionales y cómo preservan el conocimiento ancestral.",
+    category: "Herencia Cultural",
     author: "Sarah Johnson",
-    date: "January 5, 2024",
-    readTime: "8 min read",
+    date: "5 de enero de 2024",
+    readTime: "8 min de lectura",
     image: "/macrame-wall-hanging-with-natural-fibers.jpg",
     featured: false,
   },
   {
     slug: "workshop-life",
-    title: "A Day in the Artisan's Workshop",
-    excerpt: "Step inside the creative spaces where magic happens, from dawn preparations to evening reflections.",
-    category: "Behind the Scenes",
-    author: "Multiple Artisans",
-    date: "January 3, 2024",
-    readTime: "10 min read",
+    title: "Un día en el taller del artesano",
+    excerpt: "Adéntrate en los espacios creativos donde ocurre la magia, desde los preparativos matutinos hasta las reflexiones nocturnas.",
+    category: "Detrás de Escena",
+    author: "Varios Artesanos",
+    date: "3 de enero de 2024",
+    readTime: "10 min de lectura",
     image: "/placeholder.svg?height=400&width=600",
     featured: false,
   },
@@ -78,17 +78,17 @@ export function StoriesGrid() {
   return (
     <section className="py-16 px-4">
       <div className="container mx-auto max-w-7xl">
-        {/* Featured Story */}
+        {/* Todas las historias */}
         {featuredStory && (
           <div className="mb-16">
-            <h2 className="text-2xl font-bold mb-8 font-[family-name:var(--font-space-grotesk)]">Featured Story</h2>
+            <h2 className="text-2xl font-bold mb-8 font-[family-name:var(--font-space-grotesk)]">Todas las historias</h2>
             <StoryCard story={featuredStory} featured />
           </div>
         )}
 
         {/* Regular Stories Grid */}
         <div>
-          <h2 className="text-2xl font-bold mb-8 font-[family-name:var(--font-space-grotesk)]">Latest Stories</h2>
+          <h2 className="text-2xl font-bold mb-8 font-[family-name:var(--font-space-grotesk)]">Últimas historias</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {regularStories.map((story) => (
               <StoryCard key={story.slug} story={story} />

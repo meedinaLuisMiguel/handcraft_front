@@ -22,7 +22,8 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <Link href={`/products/${product.id}`}>
+    // CORRECCIÓN: Apuntar a la ruta en español
+    <Link href={`/productos/${product.id}`}>
       <Card className="group hover:shadow-lg transition-shadow duration-200 cursor-pointer">
         <div className="aspect-square relative overflow-hidden rounded-t-lg">
           <Image
